@@ -5,7 +5,8 @@ from pydantic import BaseModel
 from pypinyin import lazy_pinyin, Style
 from snownlp import SnowNLP
 from datetime import datetime, timezone
-from storage import save_record, get_history, init_db  # ← 新增：跟存储层打交道，只经过这一行
+
+from storage import init_db, save_record, get_history  # ← 新增：跟存储层打交道，只经过这一行
 
 init_db()  # ← 新增：初始化数据库
 
@@ -68,4 +69,4 @@ def analyze(req: AnalyzeRequest):
 
 @app.get("/api/history")
 def history():
-    return get_history(10)
+    return get_history(limit=10)
