@@ -1,5 +1,21 @@
 {
-  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv",
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+  "terminal.integrated.profiles.windows": {
+    "PowerShell (zero-to-tech)": {
+      "source": "PowerShell",
+      "env": {
+        "CONDA_AUTO_ACTIVATE_BASE": "false"
+      },
+      "args": [
+        "-NoExit",
+        "-ExecutionPolicy",
+        "RemoteSigned",
+        "-File",
+        "${workspaceFolder}\\backend\\.venv\\Scripts\\Activate.ps1"
+      ]
+    }
+  },
+  "terminal.integrated.defaultProfile.windows": "PowerShell (zero-to-tech)",
   "editor.folding": true,
   "editor.showFoldingControls": "always",
   "files.insertFinalNewline": true
